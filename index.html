@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlanta Music Project x OptimaNova AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #1a2744;
+            --warm-gold: #d4a853;
+            --soft-cream: #faf8f5;
+            --muted-sage: #7d9a8c;
+            --rich-burgundy: #8b3a4c;
+            --charcoal: #2d3436;
+            --light-gold: #f5e6c8;
+            --glass-white: rgba(255, 255, 255, 0.92);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--soft-cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, #2a3f5f 50%, var(--deep-navy) 100%);
+            padding: 3rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(212, 168, 83, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '♪';
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            font-size: 8rem;
+            opacity: 0.05;
+            color: var(--warm-gold);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .partnership-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(212, 168, 83, 0.15);
+            border: 1px solid rgba(212, 168, 83, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            animation: fadeSlideDown 0.8s ease-out;
+        }
+
+        .partnership-badge span {
+            color: var(--warm-gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: white;
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+            animation: fadeSlideDown 0.8s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .highlight {
+            color: var(--warm-gold);
+        }
+
+        .hero-subtitle {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.15rem;
+            max-width: 600px;
+            animation: fadeSlideDown 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            animation: fadeSlideDown 0.8s ease-out 0.3s backwards;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .meta-value {
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            margin-top: -2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+            animation: fadeSlideUp 0.6s ease-out backwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.4s; }
+        .section:nth-child(2) { animation-delay: 0.5s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.7s; }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 1.5rem;
+            background: var(--warm-gold);
+            border-radius: 2px;
+        }
+
+        .card {
+            background: var(--glass-white);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 24px rgba(26, 39, 68, 0.06);
+            border: 1px solid rgba(26, 39, 68, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(26, 39, 68, 0.1);
+        }
+
+        .objective-card {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, #2a3f5f 100%);
+            color: white;
+        }
+
+        .objective-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--warm-gold);
+        }
+
+        .objective-list {
+            list-style: none;
+        }
+
+        .objective-list li {
+            padding: 0.6rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .objective-list li:last-child {
+            border-bottom: none;
+        }
+
+        .objective-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--warm-gold);
+            font-weight: 600;
+        }
+
+        .pain-points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .pain-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--rich-burgundy);
+        }
+
+        .pain-card.sage::before {
+            background: var(--muted-sage);
+        }
+
+        .pain-card.gold::before {
+            background: var(--warm-gold);
+        }
+
+        .pain-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--deep-navy);
+        }
+
+        .pain-card p {
+            font-size: 0.9rem;
+            color: #5a6068;
+            line-height: 1.65;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .solution-card {
+            position: relative;
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .solution-icon.portal {
+            background: linear-gradient(135deg, #e8f4f0 0%, #d4e8e0 100%);
+        }
+
+        .solution-icon.inventory {
+            background: linear-gradient(135deg, #f5e6c8 0%, #e8d4a8 100%);
+        }
+
+        .solution-icon.internal {
+            background: linear-gradient(135deg, #e8e4f0 0%, #d8d0e8 100%);
+        }
+
+        .solution-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+        }
+
+        .solution-card h5 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted-sage);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .solution-card p {
+            font-size: 0.9rem;
+            color: #5a6068;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .feature-tag {
+            background: var(--soft-cream);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        .investment-card {
+            background: linear-gradient(135deg, var(--light-gold) 0%, #f0e2c0 100%);
+            border: none;
+        }
+
+        .investment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .investment-title h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--deep-navy);
+            font-weight: 400;
+        }
+
+        .investment-title p {
+            color: #5a6068;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .investment-amount {
+            background: var(--deep-navy);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .investment-amount .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+        }
+
+        .investment-amount .value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.75rem;
+            color: var(--warm-gold);
+        }
+
+        .phase-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .phase-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .phase-number {
+            position: absolute;
+            top: -8px;
+            left: 12px;
+            background: var(--deep-navy);
+            color: var(--warm-gold);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .phase-item h5 {
+            font-size: 0.85rem;
+            color: var(--deep-navy);
+            margin-bottom: 0.35rem;
+            margin-top: 0.5rem;
+        }
+
+        .phase-item p {
+            font-size: 0.8rem;
+            color: #5a6068;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .metric-category {
+            background: var(--glass-white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(26, 39, 68, 0.06);
+        }
+
+        .metric-category h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .metric-category h4::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--muted-sage);
+        }
+
+        .metric-category.engagement h4::before {
+            background: var(--muted-sage);
+        }
+
+        .metric-category.inventory h4::before {
+            background: var(--warm-gold);
+        }
+
+        .metric-category.staff h4::before {
+            background: var(--rich-burgundy);
+        }
+
+        .metric-list {
+            list-style: none;
+        }
+
+        .metric-list li {
+            font-size: 0.85rem;
+            color: #5a6068;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(26, 39, 68, 0.06);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .metric-list li:last-child {
+            border-bottom: none;
+        }
+
+        .metric-list li::before {
+            content: '◆';
+            font-size: 0.5rem;
+            color: var(--warm-gold);
+            margin-top: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .next-steps-card {
+            background: var(--deep-navy);
+            color: white;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: rgba(212, 168, 83, 0.3);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0.75rem 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 1rem;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--deep-navy);
+            border: 3px solid var(--warm-gold);
+            transform: translateX(0);
+        }
+
+        .timeline-item h5 {
+            font-size: 0.9rem;
+            color: var(--warm-gold);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .footer {
+            background: var(--deep-navy);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-logo span {
+            color: var(--warm-gold);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        .footer-contact {
+            margin-top: 1rem;
+            color: var(--warm-gold);
+            font-weight: 600;
+        }
+
+        @keyframes fadeSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 1.5rem 3rem;
+            }
+
+            .main-content {
+                padding: 0 1.5rem 3rem;
+            }
+
+            .hero-meta {
+                gap: 1.5rem;
+            }
+
+            .pain-points-grid,
+            .solutions-grid,
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .investment-header {
+                flex-direction: column;
+            }
+
+            .phase-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <div class="partnership-badge">
+                <span>Partnership Proposal</span>
+            </div>
+            <h1>Atlanta Music Project <span class="highlight">×</span> OptimaNova AI</h1>
+            <p class="hero-subtitle">Empowering youth through music, amplified by intelligent technology that protects what makes AMP special.</p>
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Prepared For</span>
+                    <span class="meta-value">AMP Senior Leadership Team</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Date</span>
+                    <span class="meta-value">December 2, 2025</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Prepared By</span>
+                    <span class="meta-value">OptimaNova AI</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="section">
+            <div class="card objective-card">
+                <h3>Our Mission Together</h3>
+                <ul class="objective-list">
+                    <li>Improve parent and instructor communication through the new parent portal</li>
+                    <li>Track and manage instruments, furniture, fixtures, and equipment more intelligently</li>
+                    <li>Reduce staff overload while protecting AMP's relationship-driven culture</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Current Challenges</h2>
+            <div class="pain-points-grid">
+                <div class="card pain-card">
+                    <h4>Parent & Family Engagement</h4>
+                    <p>Keeping every parent up to date across programs and sites is difficult. Messaging is fragmented across tools, email, and manual reminders. The parent portal should become the central hub, but it needs to be "smart," not just static.</p>
+                </div>
+                <div class="card pain-card sage">
+                    <h4>Inventory & Resource Management</h4>
+                    <p>With thousands of dollars in new instruments, staff struggle to answer who has what, where assets are located, and how to prioritize allocation when demand exceeds supply. Tracking is manual and scattered across Cut Time, spreadsheets, and institutional memory.</p>
+                </div>
+                <div class="card pain-card gold">
+                    <h4>Staff Workload & Coordination</h4>
+                    <p>Staff are already overloaded and leadership time is limited. New systems must be simple, reliable, and clearly worth the effort. Interest in AI is real, but there's understandable concern about cost, complexity, and distraction.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">AI-Powered Solutions</h2>
+            <div class="solutions-grid">
+                <div class="card solution-card">
+                    <div class="solution-header">
+                        <div class="solution-icon portal">💬</div>
+                        <h4>Parent Portal & Communication Assistant</h4>
+                    </div>
+                    <p>An AI assistant embedded inside the parent portal that answers routine questions, translates messages for multilingual families, and sends smart reminders about rehearsals, concerts, and deadlines.</p>
+                    <h5>Key Capabilities</h5>
+                    <div class="feature-tags">
+                        <span class="feature-tag">FAQ Automation</span>
+                        <span class="feature-tag">Multi-language Support</span>
+                        <span class="feature-tag">Smart Reminders</span>
+                        <span class="feature-tag">Form Tracking</span>
+                    </div>
+                </div>
+                <div class="card solution-card">
+                    <div class="solution-header">
+                        <div class="solution-icon inventory">🎻</div>
+                        <h4>Instrument & Equipment Assistant</h4>
+                    </div>
+                    <p>An AI layer on top of AMP's asset data. Staff can ask in plain English: "We have six students and five oboes. Who has what and which can be reassigned?" The assistant suggests optimal allocations and maintains clear records.</p>
+                    <h5>Key Capabilities</h5>
+                    <div class="feature-tags">
+                        <span class="feature-tag">Natural Language Queries</span>
+                        <span class="feature-tag">Smart Allocation</span>
+                        <span class="feature-tag">Condition Tracking</span>
+                        <span class="feature-tag">Audit Ready</span>
+                    </div>
+                </div>
+                <div class="card solution-card">
+                    <div class="solution-header">
+                        <div class="solution-icon internal">📋</div>
+                        <h4>Internal Knowledge Support</h4>
+                    </div>
+                    <p>Optional AI support for staff that answers internal questions using AMP policies and procedures, provides quick workflow guidance, and drafts messages that humans review and approve.</p>
+                    <h5>Key Capabilities</h5>
+                    <div class="feature-tags">
+                        <span class="feature-tag">Policy Lookup</span>
+                        <span class="feature-tag">Draft Messages</span>
+                        <span class="feature-tag">Workflow Guidance</span>
+                        <span class="feature-tag">Human Approval</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Phase 1 Pilot Investment</h2>
+            <div class="card investment-card">
+                <div class="investment-header">
+                    <div class="investment-title">
+                        <h3>From "AI Curious" to "AI in Production"</h3>
+                        <p>Prove value quickly on a focused, high-impact slice of work and create a roadmap for smarter expansion.</p>
+                    </div>
+                    <div class="investment-amount">
+                        <div class="label">Pilot Package</div>
+                        <div class="value">~$25K</div>
+                    </div>
+                </div>
+                <div class="phase-list">
+                    <div class="phase-item">
+                        <span class="phase-number">1</span>
+                        <h5>Discovery & Assessment</h5>
+                        <p>Workshops with leadership, program staff, and instructors to map key workflows</p>
+                    </div>
+                    <div class="phase-item">
+                        <span class="phase-number">2</span>
+                        <h5>Design AI Assistants</h5>
+                        <p>Define data sources, guardrails, permissions, and integration points</p>
+                    </div>
+                    <div class="phase-item">
+                        <span class="phase-number">3</span>
+                        <h5>Pilot Build</h5>
+                        <p>Configure assistants using AMP data with simple, branded interfaces</p>
+                    </div>
+                    <div class="phase-item">
+                        <span class="phase-number">4</span>
+                        <h5>Training & Support</h5>
+                        <p>Hands-on sessions with usage guides and "human in the loop" emphasis</p>
+                    </div>
+                    <div class="phase-item">
+                        <span class="phase-number">5</span>
+                        <h5>Evaluation & Roadmap</h5>
+                        <p>Measure results and present 12-24 month AI roadmap tailored to AMP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Success Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-category engagement">
+                    <h4>Parent Engagement</h4>
+                    <ul class="metric-list">
+                        <li>Percentage of common questions handled by AI vs staff</li>
+                        <li>Open and click-through rates for reminders</li>
+                        <li>Parent satisfaction pulse survey ratings</li>
+                        <li>Reduction in missed rehearsals due to communication gaps</li>
+                    </ul>
+                </div>
+                <div class="metric-category inventory">
+                    <h4>Inventory & Resources</h4>
+                    <ul class="metric-list">
+                        <li>Time to answer "who has what" questions before vs after</li>
+                        <li>Instrument allocation conflicts resolved using assistant</li>
+                        <li>Reduction in lost or unaccounted equipment</li>
+                        <li>Utilization rate of high-value instruments</li>
+                    </ul>
+                </div>
+                <div class="metric-category staff">
+                    <h4>Staff Experience</h4>
+                    <ul class="metric-list">
+                        <li>Self-reported reduction in repetitive admin tasks</li>
+                        <li>Number of staff actively using assistants weekly</li>
+                        <li>Qualitative feedback on ease of use and trust</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Next Steps</h2>
+            <div class="card next-steps-card">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h5>Internal Alignment at AMP</h5>
+                        <p>Internal alignment meeting using this summary. Confirm interest in a focused pilot.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>Scoping Conversation</h5>
+                        <p>Short meeting to confirm scope, budget, and which assistants to build first.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>Kickoff & Discovery</h5>
+                        <p>Schedule discovery sessions. Gather documentation, inventory sheets, and portal requirements.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>Build, Test, Train</h5>
+                        <p>Configure and test assistants. Pilot with limited programs. Train staff and refine.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>Review & Decide</h5>
+                        <p>Review metrics and feedback. Decide on expansion and possible ongoing support retainer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Optima<span>Nova</span> AI</div>
+            <p>AI implementation that protects what makes you special. Human-centered technology for mission-driven organizations.</p>
+            <div class="footer-contact">OptimaNova AI Team</div>
+            <a href="https://www.OptimaNova.ai" target="_blank" style="color: var(--warm-gold); text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block;">www.OptimaNova.ai</a>
+        </div>
+    </footer>
+</body>
+</html>
